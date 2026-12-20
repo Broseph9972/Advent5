@@ -1,10 +1,23 @@
+:root {
+    --cream: #faf6ee;
+    --peppermint: #be7472;
+    --cranberry: #884345;
+    --pine: #46665a;
+    --ink: #33413b;
+    --candy-stripes: repeating-linear-gradient(
+        45deg,
+        var(--peppermint) 0 12px,
+        var(--cream) 12px 24px
+    );
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
-    background-color: #eedbb8;
-    color: #362307;
+    background-color: #f0ebe2;
+    color: var(--ink);
     font-family: Georgia, serif;
     text-align: center;
     margin: 0;
@@ -14,6 +27,10 @@ body {
     justify-content: space-between;
     align-items: center;
     min-height: 100vh;
+}
+
+header h1, .notebook h2, .drawer h2 {
+    color: var(--cranberry);
 }
 
 footer p {
@@ -27,9 +44,8 @@ aside {
     width: 150px;
     height: 100vh;
     overflow-y: auto;
-    background: #362307;
-    color: #eedbb8;
-    border-right: 4px solid #eedbb8;
+    background: var(--pine);
+    color: var(--cream);
     padding: 24px 14px;
     text-align: left;
 }
@@ -42,13 +58,14 @@ aside a {
     display: block;
     margin-top: 6px;
     padding: 6px 8px;
-    color: #eedbb8;
+    color: var(--cream);
     font-weight: bold;
     text-decoration: none;
 }
-aside a:hover {
-    background-color: #eedbb8;
-    color: #362307;
+
+aside a:is(:hover, :focus-visible) {
+    background-color: var(--cream);
+    color: var(--cranberry);
 }
 
 main {
@@ -65,10 +82,10 @@ section {
     width: 100%;
     height: 100%;
     padding-top: 24px;
-    background-color: #644413;
-    background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
-    border: 7px solid #362307;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    background: #a9605d;
+    border: 4px solid transparent;
+    border-image: var(--candy-stripes) 4;
+    box-shadow: 0 3px 0 var(--cranberry), 0 10px 22px #51362d24;
 }
 
 .notebook {
@@ -76,17 +93,17 @@ section {
     width: 170px;
     height: 205px;
     margin: 0 auto;
-    background-color: #fff0c2;
-    border-left: 6px solid #976123;
-    padding: 34px 16px 20px 22px;
+    background: var(--cream);
+    border-left: 8px solid var(--pine);
+    padding: 36px 12px 20px;
     transform: rotate(-3deg);
-    box-shadow: inset 14px 0 18px -10px rgba(0, 0, 0, 0.4),
-                0 6px 14px rgba(0, 0, 0, 0.4);
+    box-shadow: inset 12px 0 14px -12px #463a303d, 0 5px 12px #40222440;
 }
 
 .notebook h2 {
     margin: 0 0 12px;
-    font-size: 1.3rem;
+    font-size: 1.125rem;
+    line-height: 1.25;
 }
 
 .notebook p {
@@ -96,7 +113,7 @@ section {
 }
 
 .notebook:focus-visible {
-    outline: 3px solid #fff9e7;
+    outline: 3px solid var(--cream);
     outline-offset: 5px;
 }
 
@@ -112,8 +129,8 @@ html:has(#notes[open]) {
     max-height: none;
     margin: 0;
     padding: 0;
-    background: #fff9e7;
-    color: #362307;
+    background: var(--cream);
+    color: var(--ink);
     border: 0;
     overflow-y: auto;
 }
@@ -127,16 +144,16 @@ html:has(#notes[open]) {
 #notes button {
     width: 44px;
     height: 44px;
-    background: #fff9e7;
-    color: inherit;
-    border: 1px solid #cbb993;
+    background: var(--cranberry);
+    color: var(--cream);
+    border: 2px solid var(--cream);
     border-radius: 50%;
     font: 32px/1 Georgia, serif;
     cursor: pointer;
 }
 
 #notes button:hover {
-    background: #eedbb8;
+    background: var(--pine);
 }
 
 .letter {
@@ -148,8 +165,9 @@ html:has(#notes[open]) {
     line-height: var(--line);
     text-align: left;
     overflow-wrap: anywhere;
-    background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), #d2dcd9 0 var(--line));
-    border-left: 8px solid #976123;
+    background:
+        var(--candy-stripes) left / 6px 100% no-repeat,
+        repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), #dce3da 0 var(--line));
 }
 
 .letter p {
@@ -164,18 +182,18 @@ html:has(#notes[open]) {
     position: absolute;
     z-index: 1;
     padding: 12px;
-    background: #70451f;
-    border: 4px solid #362307;
-    box-shadow: inset 0 0 16px #362307;
+    background: var(--cranberry);
+    border: 4px solid #774141;
+    box-shadow: inset 0 0 10px #522b2b40;
     transition: transform 0.35s ease;
 }
 
 .drawer::before {
     content: "";
     position: absolute;
-    background: #e2b86b;
+    background: var(--pine);
     border-radius: 4px;
-    box-shadow: 0 2px 3px #362307;
+    box-shadow: 0 0 0 1px var(--cream);
     width: 44px;
     height: 6px;
     left: calc(50% - 22px);
@@ -217,7 +235,7 @@ html:has(#notes[open]) {
 .drawer figure {
     margin: 0;
     padding: 8px;
-    background: #fffdf8;
+    background: var(--cream);
     font-size: 0.9rem;
 }
 
@@ -255,11 +273,16 @@ figcaption {
 .song a {
     display: inline-block;
     padding: 4px 6px;
-    background: #fffdf8;
-    color: #362307;
+    background: var(--cream);
+    color: var(--pine);
     text-decoration: none;
     font-weight: bold;
     font-size: 0.8rem;
+}
+
+.song a:is(:hover, :focus-visible) {
+    background: var(--pine);
+    color: var(--cream);
 }
 
 /* Open below the desk when the sidebar leaves too little room on the left. */
@@ -306,7 +329,6 @@ figcaption {
         height: auto;
         max-height: 40vh;
         padding: 12px;
-        border: none;
         text-align: center;
     }
 
