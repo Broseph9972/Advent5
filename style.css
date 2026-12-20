@@ -26,6 +26,7 @@ aside {
     left: 0;
     width: 150px;
     height: 100vh;
+    overflow-y: auto;
     background: #362307;
     color: #eedbb8;
     border-right: 4px solid #eedbb8;
@@ -71,6 +72,7 @@ section {
 }
 
 .notebook {
+    cursor: pointer;
     width: 170px;
     height: 205px;
     margin: 0 auto;
@@ -91,6 +93,71 @@ section {
     margin: 0;
     font-size: 0.95rem;
     line-height: 24px;
+}
+
+.notebook:focus-visible {
+    outline: 3px solid #fff9e7;
+    outline-offset: 5px;
+}
+
+html:has(#notes[open]) {
+    overflow: hidden;
+}
+
+#notes {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: #fff9e7;
+    color: #362307;
+    border: 0;
+    overflow-y: auto;
+}
+
+#notes form {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+}
+
+#notes button {
+    width: 44px;
+    height: 44px;
+    background: #fff9e7;
+    color: inherit;
+    border: 1px solid #cbb993;
+    border-radius: 50%;
+    font: 32px/1 Georgia, serif;
+    cursor: pointer;
+}
+
+#notes button:hover {
+    background: #eedbb8;
+}
+
+.letter {
+    --line: 1.65em;
+    --margin: max(8%, (100% - 38em) / 2);
+    min-height: 100%;
+    padding: calc(2 * var(--line)) var(--margin);
+    font-size: clamp(1.25rem, 2vw, 2rem);
+    line-height: var(--line);
+    text-align: left;
+    overflow-wrap: anywhere;
+    background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), #d2dcd9 0 var(--line));
+    border-left: 8px solid #976123;
+}
+
+.letter p {
+    margin: 0;
+}
+
+.letter p + p {
+    margin-top: var(--line);
 }
 
 .drawer {
@@ -237,6 +304,7 @@ figcaption {
         position: static;
         width: 100%;
         height: auto;
+        max-height: 40vh;
         padding: 12px;
         border: none;
         text-align: center;

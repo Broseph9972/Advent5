@@ -14,15 +14,14 @@
         <p>i have no money (your fault) so merry christmas :)</p>
     </header>
     <aside>
-        <h2>Desks</h2>
+        <h2>Sidebar (cool right)</h2>
         <nav>
-            <a href="index.html">Desk 1</a>
-            <a href="desk2.html">Desk 2</a>
+            <a href="index.html">Desk</a>
         </nav>
     </aside>
     <main>
         <section>
-            <div class="notebook">
+            <div class="notebook" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="notes">
                 <h2>Conveniently placed notebook</h2>
                 <p>hmm whats in here?</p>
             </div>
@@ -53,6 +52,30 @@
     <footer>
         <p>Made by Jqseph</p>
     </footer>
+    <dialog id="notes" aria-label="Christmas letter to Mom">
+        <form method="dialog">
+            <button aria-label="Close notebook" autofocus>&times;</button>
+        </form>
+        <div class="letter">
+            <p>So like im broke and lazy and homemade gifts are hard so why not make something im actually good at?</p>
+            <p>merry christmas mom youre like really really really really really really really awesome and i typed all those and didnt even copy paste them.</p>
+            <p>uhhhhhhhhhhh also i decided to delete my database of all the passwords and credit card information of yours i "accidentally" have been collecting since 5th grade</p>
+        </div>
+    </dialog>
+    <script>
+        const notes = document.getElementById("notes");
+        const notebook = document.querySelector(".notebook");
+        notebook.addEventListener("click", () => {
+            notes.showModal();
+            notes.scrollTop = 0;
+        });
+        notebook.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (!event.repeat) notebook.click();
+            }
+        });
+    </script>
 </body>
 
 </html>
